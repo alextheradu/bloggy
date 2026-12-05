@@ -2,7 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Reactions from '../components/react/Reactions';
 import { getPostBySlug } from '../lib/posts';
+import Comments from '../components/react/Comments';
 import { reactionSummary } from '../lib/reactions';
+import { listComments, MAX_COMMENT_LENGTH } from '../lib/comments';
 import { u } from '../lib/url';
 import { longDate } from '../lib/format';
 
@@ -13,6 +15,11 @@ if (!post) return Astro.rewrite(u('/404'));
 
 const user = Astro.locals.user;
 const reactions = await reactionSummary(post.id, user?.id);
+// drafts (admin preview) can't take comments: the API only accepts published/unlisted
+const canInteract = post.status !== 'draft';
+const comments = canInteract
+  ? await listComments(post.id, user ? { id: user.id, isAdmin: Astro.locals.isAdmin } : null)
+  : [];
 const when = post.publishedAt ?? post.updatedAt;
 
 Astro.response.headers.set('Cache-Control', 'private, no-cache');
@@ -43,4 +50,18 @@ Astro.response.headers.set('Cache-Control', 'private, no-cache');
   <section class="reactions" aria-label="reactions">
     <Reactions client:visible postId={post.id} initial={reactions} loggedIn={!!user} />
   </section>
+
+  {
+    canInteract && (
+      <section class="comments" id="comments" aria-label="comments">
+        <Comments
+          client:visible
+          postId={post.id}
+          initial={comments}
+          me={user ? { name: user.name, avatarUrl: user.avatarUrl } : null}
+          maxLength={MAX_COMMENT_LENGTH}
+        />
+      </section>
+    )
+  }
 </Base>

@@ -784,6 +784,195 @@ img.emoji {
   min-height: 1.3em;
 }
 
+/* ---------- comments ---------- */
+
+.comments {
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.c-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 1.05rem;
+  color: var(--heading);
+  margin-bottom: 18px;
+}
+
+.c-count {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--dim);
+  font-weight: 400;
+}
+
+.c-empty {
+  font-size: 0.9rem;
+  color: var(--dim);
+  margin-bottom: 20px;
+}
+
+.c-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.c-item,
+.c-form {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.c-avatar {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  object-fit: cover;
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  display: inline-grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.c-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.c-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+}
+
+.c-name {
+  color: var(--heading);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a.c-name:hover {
+  text-decoration: underline;
+}
+
+.c-badge {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--green);
+  border: 1px solid rgba(0, 255, 30, 0.3);
+  border-radius: 999px;
+  padding: 1px 7px;
+}
+
+.c-time {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--dim);
+  text-decoration: none;
+}
+
+.c-time:hover {
+  color: var(--body);
+}
+
+.c-del {
+  margin-left: auto;
+  font: inherit;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--faint);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  transition: color 150ms var(--ease-out);
+}
+
+.c-del:hover {
+  color: var(--body);
+}
+
+.c-del.armed {
+  color: #ff5a5a;
+}
+
+.c-body {
+  color: var(--body);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-left: 2px solid transparent;
+  padding-left: 0;
+  transition: border-color 0.3s ease, padding-left 0.3s ease;
+}
+
+.c-item:target .c-body {
+  border-left-color: var(--green);
+  padding-left: 10px;
+}
+
+.c-body a {
+  color: var(--heading);
+}
+
+.c-form textarea {
+  min-height: 80px;
+}
+
+.c-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.c-hint {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--dim);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.c-hint.over {
+  color: #ff5a5a;
+}
+
+.c-login {
+  margin-top: 4px;
+}
+
+/* login dialog: "yes / no" answers with a subtitle */
+.login-choices .choice {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.login-choices .choice .sub {
+  font-weight: 400;
+  font-size: 0.75rem;
+  color: var(--dim);
+}
+
 .tooltip {
   position: fixed;
   z-index: 80;
