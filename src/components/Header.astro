@@ -6,12 +6,54 @@ const user = Astro.locals.user;
 const isAdmin = Astro.locals.isAdmin;
 const here = Astro.url.pathname + Astro.url.search;
 const initial = (user?.name || '?').trim().charAt(0).toLowerCase();
+
+// header path, matching the main site: ~/alexradu/blog/<rest of the url>
+// ~ and alexradu go to the main site, blog goes to the post list
+const rest = Astro.url.pathname
+  .replace(/^\/blog/, '')
+  .split('/')
+  .filter(Boolean)
+  .map((seg) => {
+    try {
+      return decodeURIComponent(seg);
+    } catch {
+      return seg;
+    }
+  });
+// middle segments only link when that url has its own page
+const hasIndex = new Set(['admin']);
+const crumbs = [
+  { label: '~', href: MAIN_SITE },
+  { label: 'alexradu', href: MAIN_SITE },
+  { label: 'blog', href: u('/') },
+  ...rest.map((label, i) => ({
+    label,
+    href: i === rest.length - 1 || hasIndex.has(label) ? u('/' + rest.slice(0, i + 1).join('/')) : null,
+  })),
+];
+const last = crumbs.length - 1;
 ---
 
 <header class="site">
-  <a class="wordmark" href={MAIN_SITE}>
-    <span class="arrow" aria-hidden="true">←</span> alexradu.co<span class="slash">/blog</span>
-  </a>
+  <nav class="wordmark path" aria-label="breadcrumb">
+    {
+      crumbs.map((c, i) => (
+        <>
+          {i > 0 && <span class="slash" aria-hidden="true">/</span>}
+          {i === last ? (
+            <a href={c.href!} class="here" aria-current="page">
+              {c.label}
+            </a>
+          ) : c.href ? (
+            <a href={c.href}>{c.label}</a>
+          ) : (
+            <span class="mid">{c.label}</span>
+          )}
+        </>
+      ))
+    }
+    <span class="cursor" aria-hidden="true"></span>
+  </nav>
   <nav class="site-nav" aria-label="blog">
     <a href={u('/')}>posts</a>
     <span class="sep">/</span>
